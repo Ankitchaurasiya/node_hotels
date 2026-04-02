@@ -1,6 +1,8 @@
 import mongoose from 'mongoose';
+import dotenv from 'dotenv';
+dotenv.config()
 
-const url = 'mongodb://localhost:27017/local';
+const url = process.env.mongoURLCloud;
 mongoose.connect(url);
 
 const db = mongoose.connection;
@@ -14,4 +16,9 @@ db.on('disconnected', () => {
     console.log('Disconnected from MongoDB');
 })
 
+process.on('SINGINT', async () => {
+    await mongoose.connection.close();
+    console.log("mongo connection closed");
+    process.exit(0);
+})
 export default mongoose;
