@@ -4,7 +4,7 @@ dotenv.config()
 
 const url = process.env.mongoURL;
 mongoose.connect(url);
-console.log(url);
+//console.log(url);
 const db = mongoose.connection;
 db.on('error', (err) => {
     console.log('Error connecting to MongoDB', err);
