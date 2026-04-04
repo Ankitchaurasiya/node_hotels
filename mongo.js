@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 dotenv.config()
 
-const url = process.env.mongoURLCloud;
+const url = process.env.mongoURL;
 mongoose.connect(url);
 
 const db = mongoose.connection;
